@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday RUSHI 🎉</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+
+    body{
+      min-height:100vh;
+      background:linear-gradient(135deg,#ffecd2,#fcb69f);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      overflow:hidden;
+    }
+
+    /* Floating balloons */
+    .balloon{
+      position:absolute;
+      bottom:-150px;
+      width:60px;
+      height:80px;
+      border-radius:50% 50% 45% 45%;
+      animation:float 8s linear infinite;
+      opacity:.7;
+    }
+    .balloon::after{
+      content:'';
+      position:absolute;
+      bottom:-25px;
+      left:50%;
+      width:2px;
+      height:25px;
+      background:#555;
+    }
+    @keyframes float{
+      0%{transform:translateY(0)}
+      100%{transform:translateY(-120vh)}
+    }
+
+    .card{
+      background:#fff;
+      width:90%;
+      max-width:1000px;
+      border-radius:22px;
+      box-shadow:0 25px 60px rgba(0,0,0,.18);
+      overflow:hidden;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      position:relative;
+      z-index:2;
+    }
+
+    .image-section{position:relative;background:#000}
+    .image-section img{width:100%;height:100%;object-fit:cover}
+    .image-section::after{
+      content:'';
+      position:absolute;inset:0;
+      background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,.1));
+    }
+
+    .content{
+      padding:45px 40px;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      justify-content:center;
+    }
+
+    h1{
+      font-family:'Pacifico',cursive;
+      font-size:3rem;
+      color:#ff7a18;
+    }
+
+    h2{font-size:1.6rem;color:#333}
+
+    p{color:#555;line-height:1.6}
+
+    .btn{
+      padding:12px 28px;
+      background:linear-gradient(135deg,#ff7a18,#ffb347);
+      border:none;border-radius:30px;
+      color:#fff;font-size:1rem;
+      cursor:pointer;
+      width:max-content;
+      box-shadow:0 10px 25px rgba(255,122,24,.45);
+    }
+
+    .wishes{
+      margin-top:10px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .wishes textarea{
+      resize:none;
+      padding:12px;
+      border-radius:12px;
+      border:1px solid #ddd;
+      min-height:80px;
+    }
+
+    footer{font-size:.85rem;color:#777;margin-top:10px}
+
+    .age{
+      font-size:2rem;
+      font-weight:600;
+      color:#ff7a18;
+      opacity:0;
+      transform:scale(.5) rotate(-10deg);
+      transition:all .6s ease;
+    }
+    .age.show{
+      opacity:1;
+      transform:scale(1) rotate(0deg);
+    }
+
+    /* Popup */
+    .popup{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.6);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      visibility:hidden;
+      z-index:5;
+    }
+    .popup-content{
+      background:#fff;
+      padding:40px;
+      border-radius:20px;
+      text-align:center;
+      animation:scale .4s ease;
+    }
+    @keyframes scale{from{transform:scale(.7)}to{transform:scale(1)}}
+
+    .show{visibility:visible}
+
+    @media(max-width:768px){
+      .card{grid-template-columns:1fr}
+      .content{text-align:center;align-items:center}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Balloons -->
+  <div class="balloon" style="left:10%;background:#ff7a18;animation-duration:7s"></div>
+  <div class="balloon" style="left:30%;background:#ffb347;animation-duration:9s"></div>
+  <div class="balloon" style="left:60%;background:#ff5f6d;animation-duration:8s"></div>
+  <div class="balloon" style="left:80%;background:#ffc371;animation-duration:10s"></div>
+
+  <div class="card">
+    <div class="image-section">
+      <img src="./birthday-boy.jpeg" alt="Birthday Boy Rushi">
+    </div>
+    <div class="content">
+      <h1>Happy Birthday 🎂</h1>
+      <h2>RUSHI ✨</h2>
+      <p>
+        Today is all about celebrating <strong>you</strong> – your smile, your journey,
+        and the happiness you spread. May this year bring success, health and endless joy.
+      </p>
+
+      <button class="btn" onclick="revealAge()">🎂 Reveal Age</button>
+
+      <div class="age" id="age">🎉 23 Years Young 🎉</div>
+
+      <button class="btn" onclick="openPopup()">🎁 Surprise</button>
+
+      <div class="wishes">
+        <label><strong>Send Your Wishes 💌</strong></label>
+        <textarea placeholder="Write your birthday wishes for Rushi..."></textarea>
+        <button class="btn">Send Wishes</button>
+      </div>
+
+      <footer>Made with ❤️ for RUSHI</footer>
+    </div>
+  </div>
+
+  <!-- Popup -->
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <h1>🎉 Surprise! 🎉</h1>
+      <p>Wishing you an amazing year ahead, Rushi!<br>Keep shining 🌟</p>
+      <button class="btn" onclick="closePopup()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    function openPopup(){document.getElementById('popup').classList.add('show')}
+    function revealAge(){
+      document.getElementById('age').classList.add('show')
+    }
+
+    function closePopup(){document.getElementById('popup').classList.remove('show')}
+  </script>
+</body>
+</html>
